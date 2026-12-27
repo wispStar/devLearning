@@ -62,6 +62,8 @@ jobs:
             git merge --ff-only "$commit"
             test "$(git rev-parse HEAD)" = "$commit"
 
+            export PATH="$HOME/.local/bin:$PATH"
+
             uv sync
             sudo -n /usr/bin/systemctl restart backend
             curl -fsS --retry 10 --retry-connrefused --retry-delay 1 \
