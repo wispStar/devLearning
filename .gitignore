@@ -19,7 +19,16 @@ dist/
 .env*
 !.env.example
 
+# python environment
 backend/.venv/
 backend/__pycache__/
 *.pyc
+
+# local database
 backend/*.db
+
+# dev docs
+docs/*
+
+# private info
+private/*

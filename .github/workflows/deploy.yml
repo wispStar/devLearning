@@ -1,4 +1,4 @@
-name: 发布文字实验室
+name: 发布个人网站
 
 on:
   push:
@@ -14,6 +14,20 @@ concurrency:
 jobs:
   publish:
     runs-on: ubuntu-24.04
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: foodtest
+          POSTGRES_PASSWORD: ci-only
+          POSTGRES_DB: food_ci
+        ports:
+          - 55483:5432
+        options: >-
+          --health-cmd "pg_isready -U foodtest -d food_ci"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      FOOD_TEST_URL: postgresql://foodtest:ci-only@127.0.0.1:55483/food_ci
     steps:
       - name: 取出这次提交的代码
         uses: actions/checkout@v6
@@ -32,10 +46,21 @@ jobs:
         env:
           NEXT_PUBLIC_API_BASE_URL: ""
         run: |
+          npm test
           npm run build
+          for page in food.html food/manage.html food/history.html food/share.html food-sw.js; do test -s "out/$page"; done
           test -s out/index.html
           test -s out/text-lab.html
           ls -lh out/index.html out/text-lab.html
+
+      - name: 在临时数据库验证后端和手机浏览器
+        run: |
+          pipx install uv
+          printf 'DATABASE_URL=%s\nALLOWED_ORIGINS=http://localhost:35482\n' "$FOOD_TEST_URL" > backend/.env
+          (cd backend && uv sync --locked && uv run python -m pytest -q)
+          npx playwright install --with-deps chromium
+          npm run test:mobile
+          PYTHONPATH=backend backend/.venv/bin/python backend/tests/preview_food.py
 
       - name: 准备 SSH 连接
         env:
@@ -68,10 +93,13 @@ jobs:
 
             export PATH="$HOME/.local/bin:$PATH"
 
-            uv sync
+            uv sync --locked
+            uv run python backup_food.py
+            uv run python migrate_food.py
             sudo -n /usr/bin/systemctl restart backend
             curl -fsS --retry 10 --retry-connrefused --retry-delay 1 \
               http://127.0.0.1:8000/api/profile -o /dev/null
+            curl -fsS http://127.0.0.1:8000/api/food/health -o /dev/null
           UBUNTU
 
       - name: 上传前端构建产物

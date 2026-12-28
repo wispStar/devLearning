@@ -27,16 +27,15 @@ export default function RootLayout({ children }) {
       <body>
         <Script id="gtm-init" strategy="beforeInteractive">
         {`
-          window.dataLayer = window.dataLayer || [];
-          function gtag() { window.dataLayer.push(arguments); }
-          gtag('js', new Date());
-        `}
-        </Script>
-
-        <Script
-          src="https://www.googletagmanager.com/gtm.js?id=GTM-PLQ263GR"
-          strategy="beforeInteractive"
-        />
+          if (!/^\\/food(?:\\/|\\.|$)/.test(location.pathname)) {
+            window.dataLayer = window.dataLayer || [];
+            window.gtag = function(){ window.dataLayer.push(arguments); };
+            window.gtag('js', new Date());
+            const tag = document.createElement("script");
+            tag.src = "https://www.googletagmanager.com/gtm.js?id=GTM-PLQ263GR";
+            document.head.appendChild(tag);
+          }
+        `}</Script>
         <div className="app-shell">
           <div className="page-shell">
             <main className="page-content">{children}</main>

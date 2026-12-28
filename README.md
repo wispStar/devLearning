@@ -75,7 +75,7 @@ npm run dev                     # http://localhost:3000
 服务器另需安装 Nginx。准备好 PostgreSQL 和线上配置后，按下面的顺序部署。
 
 1. **前端**。在项目根目录运行 `npm install` 和 `npm run build`，构建产物在 `out/`。
-2. **后端**。在 `backend` 创建并激活虚拟环境，执行 `uv sync`。将下面的配置保存为 `/etc/systemd/system/zero-backend.service`，按实际部署账号和目录修改。
+2. **后端**。在 `backend` 创建并激活虚拟环境，执行 `uv sync`。将下面的配置保存为 `/etc/systemd/system/backend.service`，按实际部署账号和目录修改。
 
    ```ini
    [Service]
@@ -88,6 +88,6 @@ npm run dev                     # http://localhost:3000
    WantedBy=multi-user.target
    ```
 
-   运行 `sudo systemctl daemon-reload` 和 `sudo systemctl enable --now zero-backend`。
+   运行 `sudo systemctl daemon-reload` 和 `sudo systemctl enable --now backend`。
 
 3. **Nginx**。网站根目录指向项目的 `out/`，页面路由用 `try_files $uri $uri.html $uri/ =404;`，在 `/api/` 的配置里用 `proxy_pass http://127.0.0.1:8000;`。预留给后端和数据库的 8000 和 5432 都留在本机。

@@ -14,6 +14,7 @@ export default function Nav() {
   const items = [
     { href: "/",         label: "个人主页" },
     { href: "/text-lab", label: "文字实验室" },
+    { href: "/food", label: "今日食签" },
   ];
 
   return (
@@ -23,6 +24,9 @@ export default function Nav() {
         {items.map((it) => {
           const active =
             it.href === "/" ? pathname === "/" : pathname.startsWith(it.href);
+          if (it.href === "/food" || pathname.startsWith("/food")) {
+            return <a key={it.href} href={it.href} className={"nav-link" + (active ? " active" : "")}>{it.label}</a>;
+          }
           return (
             <Link
               key={it.href}

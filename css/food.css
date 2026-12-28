@@ -1,0 +1,396 @@
+.food {
+  padding: 18px 0 50px;
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+}
+.food .hero-topline {
+  margin-bottom: 22px;
+}
+.food h1 {
+  font-size: clamp(36px, 6vw, 60px);
+  line-height: 1.15;
+  letter-spacing: -0.045em;
+}
+.food h2 {
+  font-size: 26px;
+  line-height: 1.35;
+  margin: 12px 0;
+}
+.food .ink {
+  background: var(--grad);
+  background-clip: text;
+  color: transparent;
+}
+.food .panel {
+  margin: 18px auto;
+  max-width: 760px;
+  min-width: 0;
+}
+.food .center {
+  text-align: center;
+  max-width: 600px;
+}
+.food button,
+.food .action,
+.food summary,
+.food .tabs a {
+  color: var(--brand);
+  padding: 10px 12px;
+  background: none;
+  border: 0;
+  border-radius: 14px;
+  cursor: pointer;
+  min-height: 44px;
+  display: inline-block;
+  font-weight: 500;
+}
+.food button:hover,
+.food summary:hover,
+.food .tabs a:hover {
+  background: var(--surface-soft);
+}
+.food button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.food .primary,
+.food .primary:hover {
+  border-radius: 26px;
+  background: var(--brand);
+  color: white;
+  display: block;
+  padding: 12px 20px;
+  width: min(100%, 350px);
+  margin: 12px auto;
+  font-size: 18px;
+}
+.food .primary:hover {
+  filter: brightness(0.94);
+}
+.food small,
+.food .muted {
+  color: var(--text-soft);
+  font-size: 14px;
+}
+.food .count {
+  color: var(--text-soft);
+  font-size: 16px;
+}
+.food .count strong {
+  font-size: 22px;
+  color: var(--text-main);
+}
+.food summary {
+  display: block;
+  list-style: none;
+}
+.food summary::after {
+  content: " ﹀";
+  font-size: 12px;
+}
+.food details[open] > summary::after {
+  content: " ︿";
+}
+.food .choose summary {
+  color: var(--text-main);
+  font-size: 20px;
+  font-weight: 600;
+}
+.food label,
+.food .row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 46px;
+  flex-wrap: wrap;
+  margin: 4px 0;
+}
+.food input,
+.food select,
+.food textarea {
+  font: inherit;
+  color: inherit;
+  border: 1px solid var(--border-soft);
+  border-radius: 12px;
+  padding: 10px;
+  background: #fafafa;
+  max-width: 100%;
+  min-width: 0;
+}
+.food input:not([type="checkbox"]),
+.food textarea {
+  flex: 1;
+  min-width: min(180px, 100%);
+}
+.food input[type="checkbox"] {
+  width: 22px;
+  height: 22px;
+  accent-color: var(--brand);
+}
+.food .strategy,
+.food .line {
+  border-top: 1px solid var(--border-soft);
+  margin-top: 14px;
+  padding-top: 8px;
+}
+.food .signature {
+  padding: 18px 0;
+}
+.food .signature b {
+  font-family: serif;
+  letter-spacing: 0.2em;
+  font-size: 26px;
+}
+.food .signature h2 {
+  margin-top: 24px;
+  font-size: 32px;
+}
+.food .signature a,
+.food .danger {
+  color: #ac3039;
+}
+.food .tube {
+  display: block;
+  width: min(220px, 65%, 30vh);
+  margin: 12px auto 18px;
+  overflow: visible;
+  transform-origin: 50% 85%;
+}
+.food .shake {
+  animation: food-shake 0.18s ease-in-out 3;
+}
+.food .shake .stick {
+  animation: food-rise 0.4s 0.53s both;
+}
+@keyframes food-shake {
+  25% {
+    transform: rotate(7deg);
+  }
+  75% {
+    transform: rotate(-7deg);
+  }
+}
+@keyframes food-rise {
+  to {
+    transform: translateY(-52px);
+    opacity: 0;
+  }
+}
+.food .tabs {
+  text-align: center;
+}
+.food .notice {
+  position: sticky;
+  top: 6px;
+  background: #eff6ff;
+  padding: 10px 16px;
+  border-radius: 16px;
+  z-index: 3;
+}
+.food dialog {
+  border: 0;
+  border-radius: 24px;
+  margin: auto;
+  padding: 24px;
+  width: min(92vw, 510px);
+  max-height: 90dvh;
+  color: inherit;
+}
+.food dialog::backdrop {
+  background: #17172a55;
+  backdrop-filter: blur(4px);
+}
+.food img {
+  max-width: 100%;
+}
+.food .calendar {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  text-align: center;
+  gap: 3px;
+}
+.food .calendar button {
+  padding: 4px;
+  font-size: 14px;
+}
+.food .tinted {
+  background: #edf5ff;
+}
+@media (max-width: 834px) {
+  .food .panel {
+    padding: 20px;
+  }
+}
+@media (max-width: 640px) {
+  .food {
+    padding-top: 8px;
+  }
+  .food .hero-topline {
+    margin-bottom: 12px;
+  }
+  .food .panel {
+    margin: 12px 0;
+    padding: 16px;
+  }
+  .food .tabs a {
+    padding: 10px 7px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .food * {
+    animation: none !important;
+  }
+}
+
+.food .pool-link {
+  color: var(--brand);
+  padding: 10px 0;
+  min-height: 44px;
+  font-size: 17px;
+}
+.food .pool-link span {
+  font-size: 22px;
+  vertical-align: middle;
+}
+.food .pool-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+  margin: 12px 0 16px;
+}
+.food .pool-actions button {
+  background: var(--surface-soft);
+  padding: 10px 3px;
+  font-size: 15px;
+}
+.food .pool-actions button:first-child {
+  background: var(--brand);
+  color: white;
+}
+.food .pool-members input[type="search"] {
+  width: 100%;
+}
+.food .pool-members .line > span {
+  flex: 1;
+  min-width: 0;
+}
+.food .pool-members small {
+  display: block;
+}
+.food .pool-members .muted {
+  margin: 16px 0;
+}
+.food .pool-selection {
+  position: sticky;
+  top: 0;
+  background: var(--surface);
+  padding: 6px 0;
+  z-index: 1;
+}
+.food .pool-selection button {
+  font-size: 14px;
+  padding: 10px 6px;
+}
+
+.food .shop-map {
+  text-align: left;
+  margin: 10px 0 16px;
+}
+.food .map-sheet {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #f0f4fa;
+  aspect-ratio: 4/3;
+  display: grid;
+  place-items: center;
+  border-radius: 18px;
+}
+.food .map-sheet img,
+.food .map-pick {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.food .map-pick {
+  cursor: crosshair;
+}
+.food .map-origin,
+.food .map-marker {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 2px solid white;
+  box-shadow: 0 1px 5px #17223566;
+}
+.food .map-origin {
+  width: 16px;
+  height: 16px;
+  background: #0071e3;
+  box-shadow: 0 0 0 8px #0071e32a;
+  pointer-events: none;
+}
+.food .map-marker,
+.food .map-marker:hover {
+  width: 26px;
+  height: 26px;
+  min-height: 0;
+  padding: 0;
+  background: #252535;
+  color: white;
+  font-size: 12px;
+  font-weight: 600;
+}
+.food .map-marker:hover,
+.food .map-marker[aria-pressed="true"],
+.food .map-marker:focus-visible {
+  z-index: 2;
+  background: #c92359;
+  width: 32px;
+  height: 32px;
+}
+.food .map-detail,
+.food .map-error {
+  background: var(--surface-soft);
+  border-radius: 16px;
+  margin-top: 8px;
+  padding: 10px 14px;
+}
+.food .map-detail .row {
+  flex-wrap: nowrap;
+  margin: 0;
+  min-height: 0;
+}
+.food .map-detail .row div {
+  flex-shrink: 0;
+}
+.food .map-detail .row button,
+.food .map-tools button {
+  padding: 6px 10px;
+  min-width: 40px;
+}
+.food .map-detail .row button {
+  font-size: 24px;
+}
+.food .map-detail small {
+  display: block;
+}
+.food #near > label span {
+  min-width: 0;
+  flex: 1;
+}
+.food .map-marker[aria-label*="家店铺"] {
+  min-width: 36px;
+  width: auto;
+  padding: 0 6px;
+  border-radius: 16px;
+}
+.food .map-marker[aria-pressed="true"] {
+  z-index: 3;
+}
+.food .map-marker:focus-visible {
+  outline: 3px solid #0071e3;
+  outline-offset: 2px;
+}

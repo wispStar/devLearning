@@ -9,6 +9,7 @@ from storage import save_record, get_history, init_db
 from datetime import datetime, timezone
 import uuid
 from fastapi import Request, Response
+from food.router import router as food_router
 
 load_dotenv() # ← 读同目录下的 .env
 
@@ -21,10 +22,19 @@ app = FastAPI()
 app.add_middleware(
     CORSMiddleware,
     allow_origins=ALLOWED_ORIGINS,
-    allow_methods=["GET", "POST"],
-    allow_headers=["*"],
+    allow_methods=["GET", "POST", "DELETE", "PATCH", "PUT"],
+    allow_headers=["Content-Type", "X-CSRF-Token"],
     allow_credentials=True,
 )
+
+app.include_router(food_router)
+
+@app.middleware("http")
+async def private_food_response(request, call_next):
+    response = await call_next(request)
+    if request.url.path.startswith("/api/food/"):
+        response.headers["Cache-Control"] = "no-store"
+    return response
 
 def get_session_id(request: Request, response: Response) -> str:
     sid = request.cookies.get("session_id")      # 先看有没有纸条
@@ -87,4 +97,3 @@ def analyze(req: AnalyzeRequest, request: Request, response: Response):
 def history(request: Request, response: Response, limit: int = 10):
     sid = get_session_id(request, response)
     return get_history(sid, limit)    # 只回这个会话自己的
-
